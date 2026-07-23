@@ -83,4 +83,15 @@ app.UseMiddleware<RequestLoggingMiddleware>();
 
 app.MapControllers();
 
+app.MapGet("/", () =>
+{
+    return Results.Ok(new
+    {
+        Project = "AI Spam Registration System API",
+        Status = "Running",
+        Swagger = "/swagger",
+        Author = "Sharifa Ashraf"
+    });
+});
+
 app.Run();
